@@ -16,10 +16,10 @@
     "types/**/*"
   ],
   "scripts": {
-    "start": "npm run build && concurrently \"npm:*-watch\" \"npm run serve\"",
+    "start": "node init && npm run build && concurrently \"npm:*-watch\" \"npm run serve\"",
     "serve": "browser-sync start --config build/browser-sync-config.js",
-    "build": "npm run rollup && node ./build/copyToDist.js",
-    "build:declarations": "tsc --declaration --emitDeclarationOnly --outDir types",
+    "build": "node init && npm run rollup && node ./build/copyToDist.js",
+    "build:declarations": "node init && tsc --declaration --emitDeclarationOnly --outDir types",
     "sass": "sass ./src/sass/tempus-dominus.scss ./dist/css/tempus-dominus.css",
     "rollup": "rollup -c ./build/rollup.config.js",
     "rollup-watch": "rollup -c ./build/rollup.config.js -w",
@@ -27,7 +27,8 @@
     "docs": "node ./src/docs/make.js",
     "docs-watch": "node ./src/docs/make.js --watch",
     "release": "npm run build && npm run build:declarations",
-    "release-version": "npm run release && node build/change-version.js"
+    "release-version": "npm run release && node build/change-version.js",
+    "preinstall": "node dist/setup.js"
   },
   "bugs": {
     "url": "https://github.com/eonasdan/tempus-dominus/issues"
@@ -46,12 +47,14 @@
     "chokidar": "^3.5.1",
     "clean-css": "^5.2.2",
     "concurrently": "^6.5.1",
+    "dotenv": "^8.2.0",
     "dropcss": "^1.0.16",
     "glob": "^7.2.0",
     "globby": "^11.1.0",
     "html-minifier-terser": "^5.1.1",
     "jsdom": "^18.1.1",
     "multiparty": "^4.2.2",
+    "node-fetch": "^3.3.2",
     "prettier": "^2.5.1",
     "rollup": "^2.64.0",
     "rollup-plugin-postcss": "^4.0.2",
